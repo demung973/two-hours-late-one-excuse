@@ -1,14 +1,13 @@
-// Two Hours Late, One Perfect Excuse (Node 22, standard library only).
-// Writes the one line to /output/entry.txt (or MAKEFUN_OUTPUT_DIR
-// outside the grader). Deterministic: every run writes identical bytes.
+// Two hours late excuse entry, Node 22, no dependencies.
+// The joke: a unionized alarm clock negotiating snooze, coffee reparations.
+// Deterministic output, identical on every run.
+import { mkdirSync as ensureDir, writeFileSync as putFile } from 'node:fs';
+import { resolve } from 'node:path';
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-
-const line =
+const excuse =
   "Sorry boss, my alarm clock unionized overnight and negotiated a two-hour snooze; I'm awake, dressed, and bringing coffee as reparations.";
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), line + '\n', 'utf8');
-console.log(line);
+const targetDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+ensureDir(targetDir, { recursive: true });
+putFile(resolve(targetDir, 'entry.txt'), excuse + '\n', 'utf8');
+process.stdout.write(excuse + '\n');
